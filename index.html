@@ -757,6 +757,221 @@ body.rpg{margin:0;display:block;position:fixed;inset:0;overflow:hidden;backgroun
  #menu .profileLine canvas{width:17px;height:17px}
 }
 
+/* Two independent thumbs. Place the pad and all three actions outside the
+   route and extraction lanes. The pad is drawn over, not on, the hit canvas. */
+#display #strike small{display:none}
+@media(any-pointer:coarse){
+ .rpg main>canvas,#display #fightDock button,#display #interact{-webkit-touch-callout:none;touch-action:none}
+ #display kbd{display:none}
+ #display #stick{
+  --diam:98px;--knob:45px;
+  pointer-events:none;display:block;width:var(--diam);height:var(--diam);
+  left:calc(var(--safe-l) + 56px);bottom:auto;top:calc(100% - var(--safe-b) - 57px);
+  border:2px solid #dcb782b5;box-shadow:0 0 0 3px #160f21bf,inset 0 0 0 3px #170e22a8,inset 0 -7px #160e2342;
+  background:radial-gradient(circle,#1e1a31aa 0 43%,#8c81935e 44% 46%,#221d37a8 47% 100%);
+ }
+ #display #stick b{
+  position:absolute;display:block;left:calc(50% - 6px);top:6px;transform-origin:6px calc(var(--diam)/2 - 8px);
+  width:12px;height:7px;clip-path:polygon(0 100%,0 66%,20% 66%,20% 33%,40% 33%,40% 0,60% 0,60% 33%,80% 33%,80% 66%,100% 66%,100% 100%);
+  background:#fff0bd;
+ }
+ #stick b:nth-child(2){transform:rotate(90deg)}
+ #stick b:nth-child(3){transform:rotate(180deg)}
+ #stick b:nth-child(4){transform:rotate(270deg)}
+ #display #stick i{
+  width:var(--knob);height:var(--knob);top:calc(50% - var(--knob)/2);left:calc(50% - var(--knob)/2);
+  background:linear-gradient(#57798a,#404661 63%);border:2px solid #e8c793;
+  box-shadow:0 0 0 2px #1e132a,0 3px #171125,inset 0 3px #92bac2,inset 0 -5px #29223e;
+ }
+ #display #stick i::before{content:'';position:absolute;inset:calc(50% - 5px);background:#fff0b3;box-shadow:1px 1px #21152b;transform:rotate(45deg)}
+ #display #stick.moving{border-color:#b3fff0}
+ #display #stick.moving i{background:linear-gradient(#57bfa9,#236873);border-color:#bcffde;box-shadow:0 0 0 3px #180f24,inset 0 3px #79efd4,inset 0 -4px #1c3650}
+ #display #fightDock{gap:9px}
+ #display #fightDock button{width:82px;height:76px;font-size:13px;padding:4px 3px 8px;gap:2px}
+ #display #fightDock #signature{width:105px;min-width:105px;height:79px;padding:4px 1px 7px}
+ #display #signature .moveIcon canvas{width:31px;height:31px}
+ #display #signature strong{font-size:13px}
+ #display #signature small{font-size:11px}
+ #display #fightDock #strike{width:92px;height:86px}
+ #display #strike small{display:block;color:#ffddab;font-size:11px;line-height:1.04}
+ #display #strike canvas,#display #burst canvas{width:36px;height:36px}
+ #display #fightDock #strike[data-touch]{border-color:#ffdf89;filter:brightness(1.12)}
+ #display #fightDock #strike[data-touch=manual]{border-color:#9cfff1;--hi:#359b90;--mid:#196977;--lo:#173d53;--shine:#adfff0}
+ #display #strike[data-touch=manual] small{color:#cbfff5}
+ #display #strike:not([data-touch]) small::before{
+  content:'';display:inline-block;width:8px;height:8px;margin-right:3px;vertical-align:1px;
+  background:linear-gradient(to right,transparent 3px,#ffddab 3px 5px,transparent 5px),linear-gradient(transparent 3px,#ffddab 3px 5px,transparent 5px);
+  outline:1px solid #ffddab;outline-offset:-2px;
+ }
+ #display #tools button{min-width:44px;min-height:44px}
+ #display #controller button{min-height:46px;min-width:0;padding:6px 11px}
+ #display #controller{gap:7px;justify-content:center;flex-wrap:nowrap}
+ .rpg.down #display #interact{width:174px;height:48px;min-height:48px}
+ #display #menuDock button{min-height:46px}
+ #display #menuDock button[data-go=gate]{min-height:50px}
+ .rpg:not(.down) #display #interact,.rpg:not(.down) #display #travel{min-height:44px;bottom:calc(var(--safe-b) + 63px)}
+ .rpg.down #weaponHud{display:none}
+}
+@media(any-pointer:coarse) and (min-width:681px) and (max-width:1110px){
+ .rpg.down #display #controller,.rpg.down #display #interact,.rpg.down #display #travel{
+  left:calc(50% - 90px + (var(--safe-l) - var(--safe-r))/2);
+ }
+ .rpg.down #display #controller{width:calc(100% - 436px - var(--safe-l) - var(--safe-r))}
+ .rpg.down #display #interact,.rpg.down #display #travel{bottom:calc(var(--safe-b) + 60px)}
+ .rpg.training:not(.down) #display #fightDock{bottom:calc(var(--safe-b) + 64px)}
+ .rpg:not(.down) #display #stick{left:calc(var(--safe-l) + 125px)}
+ #display #objective{max-width:31%}
+}
+@media(any-pointer:coarse) and (min-width:681px) and (max-width:785px){
+ .rpg:not(.down) #display #stick{left:calc(var(--safe-l) + 115px);--diam:84px;--knob:38px}
+ .rpg:not(.down) #display #menuDock button{width:103px;min-width:101px}
+ .rpg.down #display #money{display:none}
+ #display #fightDock #signature{width:95px;min-width:95px}
+ #display #fightDock button{width:72px}
+ #display #fightDock #strike{width:80px}
+ #display #controller button{font-size:11px;padding-inline:5px}
+ .rpg.down #display #controller{width:calc(100% - 400px - var(--safe-l) - var(--safe-r))}
+}
+@media(any-pointer:coarse) and (max-width:680px){
+ .rpg.down #display #money{display:none}
+ #display #objective span{font-size:12px}
+ #display #stick{--diam:92px;--knob:42px;left:calc(var(--safe-l) + 50px)}
+ #display #fightDock{gap:7px}
+ #display #fightDock button{width:73px;height:70px}
+ #display #fightDock #signature{min-width:95px;width:95px;height:74px}
+ #display #signature .moveIcon canvas{width:27px;height:27px}
+ #display #signature small{font-size:10px}
+ #display #fightDock #strike{width:82px;height:81px}
+ #display #strike canvas,#display #burst canvas{width:32px;height:32px}
+ .rpg.down #display #controller{
+  bottom:calc(var(--safe-b) + 115px);width:calc(100% - var(--safe-l) - var(--safe-r));min-width:0;
+ }
+ .rpg.down #display #controller button{padding:5px 9px;max-height:49px}
+ .rpg.down #display #interact,.rpg.down #display #travel{bottom:calc(var(--safe-b) + 171px)}
+ .rpg:not(.down) #display #stick{top:calc(100% - var(--safe-b) - 118px)}
+ .rpg:not(.down) #display #interact,.rpg:not(.down) #display #travel{
+  left:calc(50% + 50px);max-width:calc(100% - 152px);
+ }
+ .rpg.training:not(.down) #display #tracked{top:calc(var(--safe-t) + 220px)}
+}
+@media(any-pointer:coarse) and (max-width:389px){
+ #display #stick{--diam:86px;--knob:39px;left:calc(var(--safe-l) + 47px)}
+ #display #fightDock{gap:6px}
+ #display #fightDock #signature{width:88px;min-width:88px}
+ #display #fightDock #strike{width:74px}
+ #display #fightDock button{width:67px}
+ #display #money{padding-inline:3px}
+ #display #tools{gap:6px}
+ #display #tools canvas{width:21px;height:21px}
+}
+@media(any-pointer:coarse) and (max-width:369px){
+ #display #porcelain{display:none}
+ #display #playerHud{min-width:104px}
+ #display #playerHud .gauges{min-width:93px}
+ #display #stick{--diam:80px;--knob:36px;left:calc(var(--safe-l) + 40px)}
+ #display #fightDock{gap:4px}
+ #display #fightDock #signature{width:80px;min-width:80px}
+ #display #fightDock #strike{width:65px}
+ #display #fightDock button{width:62px;min-width:62px;font-size:12px}
+ #display #signature small,#display #strike small{font-size:9px}
+ .rpg.down #display #controller button{font-size:11px;padding-inline:5px}
+ .rpg:not(.down) #display #travel{min-width:150px}
+}
+@media(any-pointer:coarse) and (max-width:680px) and (orientation:landscape){
+ .rpg:not(.down) #display #taskRail{top:calc(var(--safe-t) + 60px);bottom:auto;left:var(--safe-l);transform:none;display:grid;grid-template-columns:repeat(2,1fr)}
+ .rpg:not(.down) #display #stick{top:calc(100% - var(--safe-b) - 111px);left:calc(var(--safe-l) + 51px);--diam:82px;--knob:36px}
+ #display #objective{top:var(--safe-t);max-width:34%;min-width:135px}
+ #display #objective span{font-size:10px}
+ #display #objective strong{font-size:12px}
+ #display #money{display:none}
+ #display #porcelain{display:none}
+ #display #playerHud{min-width:119px}
+ #display #playerHud .gauges{min-width:94px}
+ #display #controller button{font-size:11px}
+ .rpg.down #display #controller{left:calc(50% - 76px);width:calc(100% - 398px);bottom:var(--safe-b)}
+ .rpg.down #display #interact,.rpg.down #display #travel{left:calc(50% - 76px);bottom:calc(var(--safe-b) + 61px)}
+ .rpg:not(.down) #display #interact,.rpg:not(.down) #display #travel{left:calc(50% - 75px);max-width:calc(100% - 405px)}
+ .rpg.training:not(.down) #display #fightDock{bottom:calc(var(--safe-b) + 65px)}
+}
+
+/* Arsenal. A full catalogue is kept visible alongside the selected weapon;
+   on a short phone it folds into a compact 2×3 shelf to the left. */
+.rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack{
+ grid-template-columns:repeat(var(--slots),minmax(0,1fr));gap:10px;
+}
+.rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-quiverline{
+ display:flex;align-items:baseline;gap:4px;justify-content:space-between;flex-wrap:wrap;
+ font-weight:680;line-height:1.26;font-size:13px;color:#dcdef0;margin:6px 0 0;
+}
+.rpg .dm-p-slot .dm-p-grade{background:#19182985;padding:3px 4px;justify-self:center;line-height:1.05}
+.rpg .dm-p-slot[aria-pressed=true]{outline:2px solid #fff4ad;outline-offset:2px}
+.rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature{border-top-color:var(--tier)}
+.rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-cta .dm-p-btn{min-height:44px}
+@media(min-width:681px) and (max-height:510px){
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]){width:min(870px,calc(100vw - 30px))}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-scroll{
+   display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-content:start;column-gap:13px;padding:8px 11px 11px;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-stats{grid-column:1/-1;padding-bottom:9px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot{
+   display:grid;grid-template-columns:51px minmax(0,1fr);grid-template-rows:18px minmax(29px,1fr) 21px;min-height:73px;
+ }
+ .rpg .dm-p-rack[data-count="5"] .dm-p-slot:last-child{grid-column:1/-1}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-icon{grid-column:1;grid-row:1/4}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-icon canvas{width:48px;height:48px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-itemname{
+   font-size:12px;line-height:1.04;white-space:normal;overflow:visible;text-overflow:clip;min-width:0;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-cost{font-size:11px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-grade{font-size:11px;padding:2px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot[aria-pressed=true]::after{display:none}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack+.dm-p-feature{display:block}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack+.dm-p-feature .dm-p-showcase{display:none}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-stats+.dm-p-feature{grid-column:1/-1;display:grid}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature .dm-p-info{
+   display:flex;flex-direction:column;justify-content:center;align-items:stretch;height:100%;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature .dm-p-quiverline{font-size:12px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature .dm-p-cta .dm-p-btn{min-width:90px;padding-inline:5px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature .dm-p-metric{padding:4px 5px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-feature .dm-p-metric b{font-size:12px}
+}
+@media(max-width:680px){
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack{
+   grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:12px;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack .dm-p-slot{
+   grid-column:span 2;grid-template-rows:21px 54px 27px 24px;
+ }
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack:is([data-count="2"],[data-count="4"]) .dm-p-slot,
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack[data-count="5"] .dm-p-slot:nth-child(n+4){grid-column:span 3}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-icon canvas{width:52px;height:52px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot :is(.dm-p-grade,.dm-p-cost){font-size:11px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-itemname{font-size:12px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-quiverline{font-size:12px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack+.dm-p-feature .dm-p-showcase{display:none}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-metric:nth-child(5):not([data-family=bow] .dm-p-metric){grid-column:span 2}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-cta .dm-p-btn{padding-inline:5px;min-width:98px}
+}
+@media(max-width:359px){
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-rack .dm-p-slot{grid-template-rows:18px 45px 26px 20px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-icon canvas{width:43px;height:43px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot :is(.dm-p-grade,.dm-p-cost){font-size:10px}
+ .rpg .dm-p-dialog:is([data-page=arms],[data-page=smith]) .dm-p-slot .dm-p-itemname{font-size:11px}
+}
+@media(max-width:359px) and (max-height:700px){
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-scroll{padding-block:7px 10px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-rack .dm-p-slot{grid-template-rows:17px 39px 24px 19px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-slot .dm-p-icon canvas{width:37px;height:37px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-feature{padding:7px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-quiverline{margin:4px 0 0;font-size:11px}
+ .rpg .dm-p-dialog[data-page=arms] .dm-p-quiverline small{font-size:11px}
+}
+
 </style></head>
 <body><main><canvas aria-label="Шахта. WASD или тяните палец по экрану, чтобы идти."></canvas>
 <footer><output></output><button id="use">E · рычаг</button><button id="dash">Рывок</button><button id="map" hidden>Карта</button><button id="view">Обзор</button><button data-seed="18">018</button><button data-seed="27">027</button><button data-seed="68">068</button><button id="next">Следующая</button><button id="go">Вылазка</button></footer>
@@ -2284,6 +2499,65 @@ function makeActors(sprites){
    L(8,23,20,33,I,4);L(9,24,20,33,gold,2);L(11,25,19,31,'#fee2a1');
    q(5,34,6,4,I);q(6,35,4,2,gold);q(6,35,2,1,'#fff0b8');
  });
+ // A pale ore-drill blade set in a copper bell guard. Narrow rather than
+ // a recolor of the broad steel sword.
+ surface('arm-spire',40,40,(q,P,L)=>{
+   const ink='#1d182d',brass='#a74a34',amber='#ffb04a',light='#fff9b3';
+   P([[8,31],[10,25],[27,8],[38,1],[32,13],[15,30]],ink);
+   P([[11,26],[28,9],[35,4],[31,12],[14,29]],'#5586a5');
+   P([[11,26],[29,8],[35,4],[17,25],[12,28]],'#b3fff4');
+   L(13,25,32,6,'#f3ffff');L(17,25,31,11,'#319ba8');
+   L(4,32,13,23,ink,6);L(5,33,13,25,brass,4);L(6,33,14,25,amber);
+   P([[3,30],[9,32],[10,36],[6,39],[1,36]],ink);
+   P([[4,32],[7,33],[8,35],[6,37],[3,36]],amber);q(4,33,2,2,light);
+   P([[2,14],[9,19],[15,16],[15,22],[22,25],[24,31],[30,37],[19,35],[8,24]],ink);
+   P([[5,18],[10,21],[14,18],[14,24],[21,26],[21,30],[26,35],[20,33],[10,23]],brass);
+   L(6,18,21,33,amber,2);L(8,19,19,30,light);
+   P([[8,22],[13,19],[21,27],[17,32],[11,29]],ink);
+   P([[10,23],[13,21],[19,27],[17,30],[12,28]],amber);
+   P([[11,24],[14,23],[17,26],[15,29]],'#216168');
+   q(13,24,2,2,'#acfff6');q(25,11,3,1,'#e5ffff');q(26,10,1,3,'#e5ffff');
+ });
+ // A short hive bow: hooked split limbs, amber nocks, striped grip.
+ surface('arm-sting',40,40,(q,P,L)=>{
+   const ink='#26172b',orange='#d96a29',honey='#ffbf39',wax='#fff8a4',steel='#3e455d';
+   L(12,5,7,20,ink,2);L(7,20,12,34,ink,2);L(13,5,8,20,wax);L(8,20,13,34,wax);
+   for(const flip of [0,1]){
+     const y=t=>flip?39-t:t;
+     const wing=(pts,c)=>P(pts.map(([u,v])=>[u,y(v)]),c);
+     wing([[8,2],[18,4],[22,8],[28,3],[28,11],[24,15],[24,20],[18,20],[17,13],[11,9]],ink);
+     wing([[11,4],[17,6],[22,11],[26,7],[25,11],[21,15],[22,18],[19,18],[18,12],[13,8]],orange);
+     wing([[12,5],[17,6],[21,11],[23,11],[21,14],[18,10],[14,8]],honey);
+     wing([[16,6],[18,7],[16,9],[14,8]],ink);wing([[22,13],[26,8],[23,13]],wax);
+     L(11,y(4),14,y(6),wax);
+     wing([[19,19],[26,11],[36,9],[32,15],[25,18],[23,21]],ink);
+     wing([[22,18],[27,13],[33,11],[30,15],[25,16]],'#75c5ca');
+     L(27,y(13),31,y(12),'#d0ffdd');
+   }
+   q(16,15,9,10,ink);q(17,16,6,8,steel);q(18,16,4,8,honey);
+   q(17,18,6,4,ink);L(3,19,34,19,ink,3);L(5,20,34,20,'#fff3b1');
+   P([[2,14],[8,16],[11,20],[8,24],[2,26],[4,20]],ink);
+   P([[4,16],[8,18],[9,20],[7,22],[4,24],[6,20]],honey);
+   P([[26,14],[39,20],[26,26],[28,21],[28,19]],ink);
+   P([[29,17],[36,20],[29,23],[30,20]],orange);L(30,19,35,20,wax);
+ });
+ // A forked violet resonator with two vibrating strings.
+ surface('arm-echo',40,40,(q,P,L)=>{
+   const ink='#1d1838',purple='#714696',orchid='#c87bea',ice='#ffe6ff',jade='#5dfff1';
+   L(4,6,9,29,ink,3);L(9,29,33,35,ink,3);L(5,7,10,28,ice);L(10,28,33,34,ice);
+   L(8,8,14,24,'#ffbafa');L(14,24,31,30,'#ffbafa');
+   P([[1,4],[11,2],[19,6],[24,4],[24,9],[31,9],[30,15],[35,18],[33,23],[38,30],[36,38],[30,37],[25,26],[26,20],[19,13],[12,14],[5,11]],ink);
+   P([[4,5],[11,4],[18,8],[22,6],[22,11],[29,11],[28,16],[33,19],[31,23],[36,30],[35,36],[31,35],[27,26],[28,20],[19,11],[11,12],[6,10]],purple);
+   P([[4,5],[11,4],[18,8],[15,10],[11,9],[8,10]],orchid);
+   P([[30,22],[35,30],[34,35],[30,31],[28,26]],orchid);
+   L(7,5,12,5,ice);L(33,30,33,34,ice);L(17,9,29,21,'#401f65',3);L(19,10,29,20,'#ffa6f0');
+   L(5,33,33,5,ink,3);L(6,34,34,6,'#bafff7');
+   for(const [x,y,s] of [[5,34,4],[16,23,3],[25,14,6],[34,5,4]]){
+     const dia=(r,c)=>P([[x-r,y],[x,y-r],[x+r,y],[x,y+r]],c);
+     dia(s+1,ink);dia(s,orchid);dia(s-1,purple);dia(s-2,jade);q(x-1,y-1,2,2,ice);
+   }
+   L(30,4,33,1,'#b18ee8');L(35,9,38,6,'#b18ee8');
+ });
  surface('arm-bow',40,40,(q,P,L)=>{
    L(9,10,29,30,'#a3aa96');P([[8,8],[16,6],[22,6],[29,10],[34,16],[34,23],[31,29],[28,33],[25,33],[26,28],[29,21],[28,17],[24,13],[18,11],[13,12],[8,11]],I);
    P([[10,9],[16,7],[22,7],[29,11],[33,17],[33,22],[31,28],[28,32],[26,32],[28,27],[30,20],[29,16],[25,12],[18,10],[13,11],[10,10]],'#9a6246');
@@ -3042,16 +3316,19 @@ function makeFacades(sprites) {
   const catalog=entries=>Object.freeze(Object.fromEntries(entries.map(([id,item])=>[id,Object.freeze({id,...item})])));
   const WEAPONS=catalog([
     ['old','Старый клинок','common',12,2,.4,0,.9,80,0],
+    ['spire','Шпиль','uncommon',14,1.65,2.2,1,.3,0,54],
     ['cleaver','Шахтёрский тесак','common',18,1.5,.5,1,1.1,110,100],
     ['steel','Стальной меч','uncommon',22,1.5,.8,1,1.1,100,240],
     ['needle','Игла гранита','rare',16,2.4,1.2,0,.6,50,450],
     ['crystal','Кристальный раскол','epic',40,.9,.7,3,1.5,140,900]
-  ].map(([id,name,rarity,damage,attackRate,rangeTiles,pierce,radiusTiles,arcDegrees,price])=>[id,{name,rarity,damage,attackRate,rangeTiles,pierce,radiusTiles,arcDegrees,price,hitShape:'sector'}]));
-  // Keep the five original blades and their persisted ids intact. Both
+  ].map(([id,name,rarity,damage,attackRate,rangeTiles,pierce,radiusTiles,arcDegrees,price])=>[id,{name,rarity,damage,attackRate,rangeTiles,pierce,radiusTiles,arcDegrees,price,hitShape:id==='spire'?'capsule':'sector'}]));
+  // Keep the original gear and its persisted ids intact. Both
   // inventories use the same purse, warehouse, smith and transaction code.
   const BOWS=catalog([
     ['bow','Учебный лук','common',10,1.65,6,0],
     ['swift','Стриж','uncommon',9,2.4,5,36],
+    ['sting','Шершень','uncommon',10,1.8,5.5,56],
+    ['echo','Эхо','rare',12,1.55,6,125],
     ['watch','Дозорный','rare',19,1.25,7.5,145]
   ].map(([id,name,rarity,damage,attackRate,rangeTiles,price])=>[id,
     {name,rarity,damage,attackRate,rangeTiles,price,hitShape:'line',pierce:0,radiusTiles:0,arcDegrees:0}]));
@@ -3143,8 +3420,19 @@ function makeFacades(sprites) {
       const damage=round(w.damage*(1+.08*level)*(skills.has('damage')?1.05:1));
       const hit=Math.round(damage),fan=bow?Math.round(damage*1.5):0;
       const attackRate=Math.round(w.attackRate*(skills.has('speed')?1.05:1)*1000)/1000;
+      const pierce=bow?0:w.pierce+(skills.has('pierce')?1:0);
+      // Reset all derived fields for every item. The campaign keeps one
+      // mutable stats object so an absent property would leak across swaps.
+      const triggerRange=id==='sting'?2.5:id==='echo'?2:0;
+      const scale=id==='sting'?1.6:id==='echo'?.6:0;
+      const bonusHit=Math.round(damage*scale);
+      const note=id==='spire'?'Выпад по прямой. До '+(1+pierce)+' целей в полосе шириной 0,6 кл.':
+        id==='sting'?'Ближний выстрел: '+bonusHit+' урона вместо '+hit+' на дистанции до 2,5 кл.':
+        id==='echo'?'Одно эхо: ещё '+bonusHit+' урона соседней видимой цели в пределах 2 кл.':
+        id==='bow'?'Средняя дальность, ровный темп.':id==='swift'?'Частые выстрелы вблизи.':
+        id==='watch'?'Мощный выстрел с дальней позиции.':'';
       return {...w,weaponId:id,damage,attackRate,hit,fan,dps:round((bow?hit:damage)*attackRate),
-        pierce:bow?0:w.pierce+(skills.has('pierce')?1:0),upgradeLevel:level};
+        pierce,triggerRange,scale,bonusHit,note,upgradeLevel:level};
     }
     function stats(){
       return {...preview(inHand()),hp,maxHp:maxHp(),dashCooldown:skills.has('dash')?1.35:1.5,damageReduction:skills.has('armor')?.05:0};
@@ -3891,6 +4179,29 @@ function makeFacades(sprites) {
       }
       c.restore();
     }
+    // The thumb reticle and the hit use the same weapon and collision tests.
+    // Aim is local to this fight and deliberately never written into a save.
+    let sight=null,lastAttack=null;
+    function direct(dx,dy){
+      if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<.01){sight=null;return}
+      [dx,dy]=norm(dx,dy);sight={dx,dy};
+      // A quick drag can steer the first shot while the bow is being drawn.
+      // It cannot redirect a shot which has already landed or reset its delay.
+      if(swing&&!swing.executed&&clock<swing.active){
+        swing.dx=dx;swing.dy=dy;a.face=dx<0?-1:1;
+      }
+    }
+    function shape(dx,dy){
+      const arrow=stats.classId==='archer';
+      const id=stats.weaponId;
+      return {dx,dy,x:a.x,y:a.y,arrow,id,thrust:!arrow&&stats.hitShape==='capsule',
+        style:arrow&&(id==='echo'||id==='sting')?id:'',span:(stats.triggerRange||0)*grid,scale:stats.scale||0,
+        reach:clamp(Number(stats.rangeTiles)||(arrow?6:.4),.2,arrow?8:6)*grid,
+        radius:clamp(Number(stats.radiusTiles)||.9,.15,9)*grid,
+        rad:clamp(Number(stats.arcDegrees)||104,5,360)*Math.PI/360,
+        cap:arrow?1:1+clamp(Math.floor(Number(stats.pierce)||0),0,11),
+        damage:Math.max(1,Number(stats.damage)||(arrow?10:16))};
+    }
     function attack(dx,dy){
       if(!living()||clock<ready||a.dash>0)return false;
       if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<.01){
@@ -3903,26 +4214,41 @@ function makeFacades(sprites) {
       const arrow=stats.classId==='archer';
       const rate=clamp(Number(stats.attackRate)||(arrow?1.65:1.7),.45,6);
       const duration=1/rate,pre=Math.min(.14,duration*.3);
-      const reach=clamp(Number(stats.rangeTiles)||(arrow?6:.4),.2,arrow?8:6)*grid;
-      const radius=clamp(Number(stats.radiusTiles)||.9,.15,9)*grid;
-      swing={dx,dy,arrow,reach,radius,rad:clamp(Number(stats.arcDegrees)||104,5,360)*Math.PI/360,
-        cap:1+clamp(Math.floor(Number(stats.pierce)||0),0,11),damage:Math.max(1,Number(stats.damage)||(arrow?10:16)),
-        start:clock,active:clock+pre,executed:false,until:clock+Math.min(.26,duration*.75),x:a.x,y:a.y};
+      swing={...shape(dx,dy),start:clock,active:clock+pre,executed:false,until:clock+Math.min(.26,duration*.75)};
       ready=clock+duration;a.face=dx<0?-1:1;
       return true;
     }
-    function hitSwing(){
-      const s=swing;s.executed=true;s.x=a.x;s.y=a.y;
-      const targets=[];
-      if(s.arrow){
-        s.visible=s.reach*Depth.trace(open,s.x,s.y,s.x+s.dx*s.reach,s.y+s.dy*s.reach);
+    // Cap the thrust at the first blocked cell even if a target beside the
+    // shaft would be visible around a corner. Its two caps share one radius.
+    function thrustSpan(s){
+      const limit=s.reach+s.radius;
+      return limit*Depth.trace(open,s.x,s.y,s.x+s.dx*limit,s.y+s.dy*limit);
+    }
+    function inThrust(s,u,v){
+      return u>=0&&u<=s.visible+1e-6&&Math.hypot(u-clamp(u,s.radius,s.reach),v)<=s.radius+1e-6;
+    }
+    function outline(c,s){
+      c.beginPath();
+      for(const side of [0,1])for(let i=0;i<=16;i++){
+        const angle=(side-.5+i/16)*Math.PI;
+        const u=(side?s.radius:s.reach)+Math.cos(angle)*s.radius,v=Math.sin(angle)*s.radius;
+        const f=Depth.trace(open,s.x,s.y,s.x+s.dx*u-s.dy*v,s.y+s.dy*u+s.dx*v);
+        c.lineTo(Math.min(s.visible,u*f),v*f);
       }
+      c.closePath();
+    }
+    function contacts(s){
+      const targets=[];
+      if(s.arrow)s.visible=s.reach*Depth.trace(open,s.x,s.y,s.x+s.dx*s.reach,s.y+s.dy*s.reach);
+      if(s.thrust)s.visible=thrustSpan(s);
       for(const e of enemies){
         if(!e.hp)continue;
         const ux=e.x-s.x,uy=e.y-s.y,d=Math.hypot(ux,uy);
         const angle=Math.atan2(Math.abs(s.dx*uy-s.dy*ux),s.dx*ux+s.dy*uy);
-        if(!aimRay(s.x,s.y,e.x,e.y))continue;
-        if(s.arrow){
+        if(s.thrust?Depth.trace(open,s.x,s.y,e.x,e.y)!==1:!aimRay(s.x,s.y,e.x,e.y))continue;
+        if(s.thrust){
+          if(!inThrust(s,s.dx*ux+s.dy*uy,s.dx*uy-s.dy*ux))continue;
+        }else if(s.arrow){
           const along=s.dx*ux+s.dy*uy,side=Math.abs(s.dx*uy-s.dy*ux);
           if(along<0||along>s.visible+1e-6||side>e.t.radius+2)continue;
         }else if(angle>s.rad||d>sectorRim(s,angle))continue;
@@ -3930,8 +4256,102 @@ function makeFacades(sprites) {
       }
       targets.sort((l,r)=>l[0]-r[0]||l[1].id-r[1].id);
       if(s.arrow&&targets.length>s.cap-1){const e=targets[s.cap-1][1];s.visible=clamp((e.x-s.x)*s.dx+(e.y-s.y)*s.dy,2,s.visible)}
-      for(const [,e] of targets.slice(0,s.cap)){
-        strike(e,Math.max(1,Math.round(s.damage*Depth.impactMultiplier(e,s.x,s.y))));
+      const chosen=targets.slice(0,s.cap).map(([,e])=>e);
+      s.primaryCount=chosen.length;
+      const first=chosen[0];
+      if(first&&s.style==='sting')s.close=dist(s.x,s.y,first.x,first.y)<=s.span;
+      if(first&&s.style==='echo'){
+        // Determine one secondary contact before damage. Test both lines of
+        // sight to bar corner shots. A ricochet never starts a fresh search.
+        const linked=enemies.filter(e=>e.hp>0&&e!==first&&dist(s.x,s.y,e.x,e.y)<=s.reach&&
+          dist(first.x,first.y,e.x,e.y)<=s.span&&
+          Depth.trace(open,s.x,s.y,e.x,e.y)===1&&Depth.trace(open,first.x,first.y,e.x,e.y)===1)
+          .sort((l,r)=>dist(first.x,first.y,l.x,l.y)-dist(first.x,first.y,r.x,r.y)||l.id-r.id)[0];
+        if(linked){s.link=[first.x,first.y,linked.x,linked.y];chosen.push(linked)}
+      }
+      return chosen;
+    }
+    function hitSwing(){
+      const s=swing;s.executed=true;s.x=a.x;s.y=a.y;
+      const targets=contacts(s);
+      const damage=targets.map((e,i)=>{
+        const hop=!!s.link&&i===1,X=hop?s.link[0]:s.x,Y=hop?s.link[1]:s.y;
+        return Math.max(1,Math.round(s.damage*(hop||s.close?s.scale:1)*Depth.impactMultiplier(e,X,Y)));
+      });
+      const effect=s.link?'echo':s.close?'sting':s.thrust?'spire':'';
+      lastAttack=Object.freeze({at:clock,worldTime:a.clock,weapon:s.id,dx:s.dx,dy:s.dy,arrow:s.arrow,
+        primaryCount:s.primaryCount,effect,damage:Object.freeze(damage),targets:Object.freeze(targets.map(e=>e.id))});
+      if(s.close||s.link){
+        const e=targets[0];
+        resonance={at:clock,link:s.link,x:e.x,y:e.y};
+      }
+      for(const [i,e] of targets.entries())strike(e,damage[i]);
+    }
+    let resonance=null;
+    function pulse(c,line,progress,guide){
+      const [x,y,X,Y]=line,d=Math.hypot(X-x,Y-y),n=Math.max(2,Math.floor(d/5));
+      for(let i=0;i<=n;i++){
+        const t=i/n,u=x+(X-x)*t,v=y+(Y-y)*t-5;
+        const active=!guide&&Math.abs(t-progress)<.21;
+        if(guide&&i%2)continue;
+        const width=active?7:4;
+        pix(c,u-width/2,v-width/2,width,width,'#32183e');
+        pix(c,u-width/2+1,v-width/2+1,width-2,width-2,active?'#fff5ce':'#e993ff');
+      }
+    }
+    function sparks(c){
+      if(!resonance)return;
+      const t=(clock-resonance.at)/.36;
+      if(t>=1){resonance=null;return}
+      const {link,x,y}=resonance;
+      c.save();c.globalAlpha=Math.min(1,(1-t)*4);
+      if(link)pulse(c,link,Math.min(1,t*1.6),false);
+      else for(let j=0;j<6;j++){
+        const theta=j*Math.PI/3,r=8+t*15;
+        const u=x+Math.cos(theta)*r,v=y-8+Math.sin(theta)*r;
+        pix(c,u-2,v-2,6,6,'#a13e25');pix(c,u-1,v-1,4,4,'#ffe275');pix(c,u,v,2,2,'#ffffcd');
+      }
+      c.restore();
+    }
+    function drawSight(c){
+      if(!sight||a.dash>0)return;
+      const s=shape(sight.dx,sight.dy),targets=contacts(s),dir=Math.atan2(s.dy,s.dx);
+      const ink='#1c1732',ice='#78f5ef';
+      const edge=angle=>{
+        const length=sectorRim(s,angle),x=Math.cos(dir+angle)*length,y=Math.sin(dir+angle)*length;
+        return length*Depth.trace(open,s.x,s.y,s.x+x,s.y+y);
+      };
+      c.save();c.translate(Math.round(s.x),Math.round(s.y));c.rotate(dir);
+      if(s.thrust){
+        outline(c,s);c.fillStyle='#52f8e435';c.fill();
+        c.lineWidth=1.5;c.strokeStyle='#85ffe6';c.stroke();
+      }else if(!s.arrow){
+        c.beginPath();c.moveTo(0,0);
+        for(let i=0;i<=24;i++){
+          const u=s.rad*(i/12-1),d=edge(u);
+          c.lineTo(d*Math.cos(u),d*Math.sin(u));
+        }
+        c.closePath();c.fillStyle='#53f6df30';c.fill();
+        c.lineWidth=1.5;c.strokeStyle='#8cfff3d4';c.stroke();
+      }
+      const end=s.arrow||s.thrust?s.visible:edge(0);
+      for(let x=14;x<end-6;x+=9){pix(c,x,-2,6,4,ink);pix(c,x+1,-1,4,2,ice)}
+      if(end>6){
+        const x=Math.min(end,34);
+        for(let i=0;i<6;i++)for(const f of [-1,1]){
+          pix(c,x-i-3,i*f-1,4,3,ink);pix(c,x-i-2,i*f,2,1,ice);
+        }
+      }
+      c.restore();
+      if(s.link)pulse(c,s.link,0,true);
+      for(const e of targets){
+        const mark=s.close?'#fff275':s.link&&e!==targets[0]?'#e993ff':ice;
+        // Brackets mark a target in reach, not merely a line passing nearby.
+        for(const x of [-1,1])for(const y of [-1,1]){
+          const X=e.x+x*(e.t.radius+5),Y=e.y-5+y*(e.t.radius+4);
+          pix(c,X-(x>0?5:1),Y-1,7,4,ink);pix(c,X-1,Y-(y>0?5:1),4,7,ink);
+          pix(c,X-(x>0?4:0),Y,5,2,mark);pix(c,X,Y-(y>0?4:0),2,5,mark);
+        }
       }
     }
     function move(e,dx,dy,speed,dt,separate=true){
@@ -4128,6 +4548,17 @@ function makeFacades(sprites) {
             pix(c,Math.max(14,travel-18),0,Math.min(travel,18),1,'#fff0c1');
             if(travel>=15){pix(c,travel-3,-1,4,3,'#f0d7b6')}
           }
+        }else if(s.thrust){
+          if(!s.executed){s.x=x;s.y=y;s.visible=thrustSpan(s)}
+          const ex=s.executed?s.visible:Math.min(23,s.visible);
+          if(s.executed){
+            outline(c,s);c.fillStyle='#ffd37754';c.fill();c.strokeStyle='#fff0c1';c.lineWidth=1;c.stroke();
+          }
+          if(ex>=10){
+            pix(c,3,-3,ex-6,6,'#462742');pix(c,6,-2,ex-10,4,'#cb6b3b');pix(c,7,-2,ex-9,2,'#fff2bd');
+            pix(c,8,-7,4,14,'#713448');pix(c,9,-6,2,12,'#ffc450');
+            for(let j=0;j<6;j++)pix(c,ex-1-j,-j*.7,1,1+1.4*j,'#c9ffff');
+          }
         }else if(s.executed){
           const rim=(shrink=0)=>{
             for(let i=0;i<=24;i++){
@@ -4141,12 +4572,13 @@ function makeFacades(sprites) {
           c.beginPath();rim();
           c.lineWidth=2;c.strokeStyle='#fff1bc';c.stroke();
         }
-        if(!s.arrow){c.rotate(s.executed?.6:-.63);
+        if(!s.arrow&&!s.thrust){c.rotate(s.executed?.6:-.63);
         pix(c,8,-2,6,5,'#4e4256');pix(c,13,-5,2,9,'#b77952');
         pix(c,15,-3,Math.max(1,r*.48-15),5,'#a5bac3');pix(c,15,-3,Math.max(1,r*.48-16),1,'#ffeecc')}
 
         c.restore();
       }
+      sparks(c);drawSight(c);
       for(const p of particles){
         const t=(clock-p.at)*2;
         c.globalAlpha=clamp(1-t,0,1);
@@ -4159,7 +4591,8 @@ function makeFacades(sprites) {
       }
       c.restore();
     }
-    return {tick,attack,cast,draw,drawEnemy,enemies,
+    return {tick,attack,cast,direct,draw,drawEnemy,enemies,
+      get sight(){return sight&&{...sight}},get lastAttack(){return lastAttack},
       get threat(){return bell!==-1&&Collapse.cue(enemies)||Depth.cue(enemies,shot)},
       get projectile(){return shot},
       get lastCast(){return history()},get clear(){return clear()}};
@@ -4594,7 +5027,7 @@ function makeFacades(sprites) {
     }
     function compare(s,equipped){
       const item=(title,key,suffix='')=>[title,n(s[key])+suffix,equipped?null:s[key]-current[key]];
-      return [item('Выстрел','hit'),item('Атак/с','attackRate'),item('DPS','dps'),item('Дальность','rangeTiles',' кл.'),item('Веер','fan')];
+      return [item('Выстрел','hit'),item('Атак/с','attackRate'),item(s.bonusHit?'База DPS':'DPS','dps'),item('Дальность','rangeTiles',' кл.'),item('Веер','fan')];
     }
     if(armory){
       const cards=[];
@@ -4609,11 +5042,12 @@ function makeFacades(sprites) {
           else if(!currentArm)actions.push(a('Экипировать',v.active,()=>eco.equip(w.id),'Экипировано: '+w.name,'Не удалось экипировать '+type+'.',true));
           const status=currentArm?'Сейчас в руках':owned?'В вашем снаряжении':v.coins<w.price?'Не хватает '+price(w.price-v.coins):'Цена: '+price(w.price);
           const delta=currentArm?'':signed(Math.round((s.dps-current.dps)*100)/100).replace(/^ · /,'');
-          const shape=n(w.rangeTiles+w.radiusTiles)+' кл. / '+w.arcDegrees+'°';
-          const note=bow?({bow:'Средняя дальность, ровный темп.',swift:'Частые выстрелы вблизи.',watch:'Мощный выстрел с дальней позиции.'}[w.id]):'';
+          const thrust=w.hitShape==='capsule';
+          const shape=thrust?n(w.rangeTiles+w.radiusTiles)+' × '+n(2*w.radiusTiles):n(w.rangeTiles+w.radiusTiles)+' кл. / '+w.arcDegrees+'°';
+          const note=s.note;
           cards.push({...common,status,delta,note,compare:bow&&!currentArm?current.name+' +'+current.upgradeLevel:'',
             stats:bow?compare(s,currentArm):[
-              ['Урон',n(s.damage)],['Атак/с',n(s.rate)],['DPS',n(s.dps)],['Целей',1+s.pierce],['Охват',shape]
+              ['Урон',n(s.damage)],['Атак/с',n(s.rate)],['DPS',n(s.dps)],['Целей',1+s.pierce],[thrust?'Зона, кл.':'Охват',shape]
             ]});
         }else{
           const q=eco.quoteUpgrade(w.id),next=q?stats(w,q.level):null;
@@ -4622,7 +5056,8 @@ function makeFacades(sprites) {
           if(q)actions.push(a('Улучшить до +'+q.level,v.active||!!need,()=>eco.upgrade(w.id,q.level),'Улучшено: '+w.name+' +'+q.level,'Улучшение недоступно: проверьте деньги и железо.',true));
           const change=(title,field)=>[title,n(s[field])+(next?' → '+n(next[field]):'')];
           cards.push({...common,status,delta:q?'+8% базового урона':'',
-            note:bow?(currentArm?'Урон округляется после бонусов.':'Не экипирован. Выберите его в оружейной.'):'',
+            note:s.bonusHit?(w.id==='echo'?'Вторичная цель: ':'Ближний выстрел: ')+n(s.bonusHit)+(next?' → '+n(next.bonusHit):'')+' урона.':
+              bow?(currentArm?'Урон округляется после бонусов.':'Не экипирован. Выберите его в оружейной.'):s.note,
             stats:bow?[change('База','damage'),change('Выстрел','hit'),change('Веер','fan'),change('DPS','dps')]:
               [change('Урон','damage'),change('DPS','dps'),['Закалка',level+' / 5']]});
         }
@@ -5020,7 +5455,9 @@ function makeFacades(sprites) {
     const rack=el('div','rack'),v=world.eco.view();
     const bow=world.classId==='archer';
     rack.setAttribute('role','group');rack.setAttribute('aria-label',bow?'Выберите лук для сравнения':'Выберите клинок для сравнения');
-    if(bow)rack.style.setProperty('--slots',cards.length);
+    rack.style.setProperty('--slots',cards.length);
+    rack.dataset.count=String(cards.length);
+    rack.dataset.family=bow?'bow':'blade';
     const card=cards.find(c=>c.id===pick)||cards.find(c=>c.id===v.equipped)||cards[0];
     for(const item of cards){
       const option=el('button','slot');option.type='button';
@@ -5056,7 +5493,7 @@ function makeFacades(sprites) {
     info.append(tags(card.stats),el('p','price',card.status));
     const actions=card.actions.slice();
     if(!actions.length)actions.push(page==='arms'?goto('В кузницу','smith',true):goto('К подъёмнику','gate',true));
-    if(bow&&card.id===v.equipped)actions.push(action('К мишеням',()=>{feedback.textContent='';close();onChange('practice');return false}));
+    if(card.id===v.equipped)actions.push(action('К мишеням',()=>{feedback.textContent='';close();onChange('practice');return false}));
     // Do not turn a double tap on a receipt into another purchase, an
     // unplanned equip, or an upgrade to the next (more expensive) level.
     const actionId=world.classId+':'+page+':'+card.id;
@@ -5337,7 +5774,7 @@ function makeFacades(sprites) {
         'Здоровье '+fmt(v.hp)+'/'+fmt(v.maxHp)+' · уровень '+v.level+' · опыт '+fmt(v.xpIntoLevel)+'/'+fmt(v.xpToNext));
       ui.row('arm-'+w.weaponId,w.name+' +'+w.upgradeLevel,
         'Урон '+fmt(archer?w.hit:w.damage)+' · '+fmt(w.attackRate)+' атак/с · '+fmt(w.dps)+' DPS'+
-        (archer?' · '+fmt(w.rangeTiles)+' кл. · Веер '+fmt(w.fan):''));
+        (archer?' · '+fmt(w.rangeTiles)+' кл. · Веер '+fmt(w.fan):'')+(w.note?' · '+w.note:''));
       ui.section('Куда дальше');
       ui.row('К','Подготовка','Команда ведёт к станции, а не покупает вещи удалённо.',[
         goto('В кузницу','smith'),goto('К наставнику','trainer'),goto('К лифту','gate',true)
@@ -5347,7 +5784,7 @@ function makeFacades(sprites) {
       const bow=world.classId==='archer',w=world.stats;
       ui.row('arm-'+v.equipped,w.name+' +'+w.upgradeLevel,
         'Урон '+fmt(bow?w.hit:w.damage)+' · '+fmt(w.attackRate)+' ат/с · '+fmt(w.dps)+' DPS'+
-        (bow?' · '+fmt(w.rangeTiles)+' кл. · Веер '+fmt(w.fan):'')+' · Уровень '+v.level,
+        (bow?' · '+fmt(w.rangeTiles)+' кл. · Веер '+fmt(w.fan):'')+' · Уровень '+v.level+(w.note?' · '+w.note:''),
         safe?[goto('Сменить','arms')]:[]);
       if(world.run){
         ui.section('Сумка вылазки · '+v.bagSlots+'/16');
@@ -6325,11 +6762,11 @@ if(!mineLab)(async function launch(){
           <strong></strong><small></small><i></i>
         </button>
         <button id="burst" class="key" title="Рывок (Shift)">${mark('icon-dash')}<span>Рывок</span></button>
-        <button id="strike" class="key" title="Удар (пробел)">${mark('arm-old')}<span>Удар</span></button>
+        <button id="strike" class="key" title="Удар (пробел)">${mark('arm-old')}<span>Удар</span><small>Прицел</small></button>
       </div>
       <button id="travel" class="slab" hidden></button>
       <button id="interact" class="key" hidden>${mark('icon-pick')}<span></span><kbd>E</kbd><i></i></button>
-      <div id="stick" aria-hidden="true"><i></i></div>
+      <div id="stick" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i></div>
     </div>`);
   document.body.insertAdjacentHTML('beforeend',`
    <dialog id="menu" class="pausePanel" aria-labelledby="menuHeading">
@@ -6338,7 +6775,8 @@ if(!mineLab)(async function launch(){
     <div id="manual">
       <section id="files" hidden aria-label="Перенос сохранения"></section>
       <details id="manualTips"><summary>Как играть</summary>
-      <p><strong>Ходьба</strong> · WASD, стрелки или тяните палец. На площади выберите станцию, чтобы подойти к ней. Клавиши 1–3 ведут к оружейной, лифту и кузнице.</p>
+      <p><strong>На телефоне</strong> · тяните левый стик или ведите по свободному месту. Справа удерживайте «Удар» или «Выстрел» для автоатаки по ближайшему врагу. Ведите этот же палец, чтобы целиться вручную. Верните его в центр кнопки для автоатаки. Двигаться и атаковать можно одновременно.</p>
+      <p><strong>Маршрут</strong> · на площади коснитесь «В шахту», затем «Спуститься». Кнопки пути ведут к руде, выходу и подъёмнику. На компьютере ходите с WASD или стрелками. Клавиши 1–3 ведут к оружейной, лифту и кузнице.</p>
       <p><strong>Бой</strong> · удерживайте пробел или «Удар» для ударов по ближайшей видимой цели. Мышью задайте направление. Рывок — Shift. Оранжевые метки предупреждают об атаке. Нажмите Q или кнопку приёма: «Вихрь» рядом с врагами, «Веер» на расстоянии. За первый успешный выход с победой и добычей наставник откроет две тактики на выбор.</p>
       <p><strong>Добыча</strong> · подберите трофеи, подойдите к рудам и удерживайте E или кнопку добычи. Рюкзак — I. Карта — M. В пересменке удерживайте E у подъёмника 2 секунды.</p>
       </details>
@@ -6361,6 +6799,8 @@ if(!mineLab)(async function launch(){
   let w,panels,route=null,joystick=null,melee=null,interact=null,manualAim=null,quarry=null,loadFailed=false,writeFailed=false;
   let audio,sound=true,saved,traveling=false,fixed=0,last=0,sceneBefore,flashUntil=0,rooms={},inventoryTime=0,boardDay=null;
   let tickSfx=[],lastThreat=null,stored=null,conflict=false;
+  const coarse=matchMedia('(any-pointer:coarse)'),strikeKey=q('#strike');
+  let touchAim=null,wide=innerWidth>innerHeight;
   try{
     sound=localStorage.getItem(audioKey)!=='off';
     stored=localStorage.getItem(storageKey);
@@ -6390,9 +6830,18 @@ if(!mineLab)(async function launch(){
     if(!sound||!window.AudioContext)return;
     try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{sound=false}
   }
+  function restStick(){
+    joystick=null;stick.classList.remove('moving');stick.style.left=stick.style.top='';
+    q('i',stick).style.transform='none';
+  }
+  function restAttack(){
+    if(touchAim)w?.fight?.direct();
+    melee=manualAim=touchAim=null;
+    delete strikeKey.dataset.touch;
+  }
   function stop(){
-    held.clear();route=null;joystick=manualAim=quarry=null;interact=melee=null;
-    stick.classList.remove('moving');stick.style.left=stick.style.top='';q('i',stick).style.transform='none';fixed=0;
+    held.clear();route=quarry=interact=null;
+    restStick();restAttack();fixed=0;
     if(w)w.game.a.hold=0;
   }
   const paused=()=>panels?.visible||menu.open;
@@ -6516,7 +6965,7 @@ if(!mineLab)(async function launch(){
   function signature(){
     if(paused())return;
     if(w.skill.left>1e-6||w.game.a.dash>0)return;
-    const [dx,dy]=axis();
+    const [dx,dy]=touchAim?.manual?[touchAim.dx,touchAim.dy]:axis();
     if(w.cast(dx,dy)){
       route=null;const bow=w.classId==='archer';
       tone(bow?522:246,.23,bow?1132:88,.05,bow?'sine':'triangle');
@@ -6595,12 +7044,32 @@ if(!mineLab)(async function launch(){
   function press(id,down,release){
     const node=q(id);
     node.onpointerdown=e=>{
-      if(paused()||e.button!==0)return;e.preventDefault();node.setPointerCapture(e.pointerId);down(e.pointerId);
+      if(paused()||e.button!==0)return;e.preventDefault();node.setPointerCapture(e.pointerId);down(e.pointerId,e);
     };
     node.onpointerup=node.onpointercancel=node.onlostpointercapture=e=>release(e.pointerId);
     node.onclick=e=>{if(e.detail===0&&!paused()){down(-1);release(-1)}};
   }
-  press('#strike',id=>{melee=id;route=null;manualAim=null;w.attack()},id=>{if(melee===id)melee=null});
+  // Independent captures permit moving, aiming and dashing with different
+  // fingers. Never reassign an active thumb to a later duplicate press.
+  press('#strike',(id,e)=>{
+    if(melee!==null)return;
+    melee=id;route=null;manualAim=null;
+    if(e&&e.pointerType!=='mouse'){
+      touchAim={id,x:e.clientX,y:e.clientY,manual:false};
+      strikeKey.dataset.touch='auto';
+    }
+    w.attack();
+  },id=>{if(melee===id)restAttack()});
+  strikeKey.onpointermove=e=>{
+    const p=touchAim;if(!p||e.pointerId!==p.id)return;
+    const dx=e.clientX-p.x,dy=e.clientY-p.y,n=Math.hypot(dx,dy);
+    if(n<(p.manual?7:12)){
+      if(p.manual){p.manual=false;strikeKey.dataset.touch='auto';w.fight.direct()}
+      return;
+    }
+    p.manual=true;p.dx=dx/n;p.dy=dy/n;
+    strikeKey.dataset.touch='manual';w.fight.direct(p.dx,p.dy);
+  };
   press('#interact',id=>{
     if(interact!==null)return;
     interact=id;act();
@@ -6619,13 +7088,27 @@ if(!mineLab)(async function launch(){
       }
       route=null;melee=e.pointerId;manualAim=[e.clientX,e.clientY];w.attack(x-a.x,y-a.y);return;
     }
-    if(!joystick)joystick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,target:canWalk?target:null,dragged:false};
+    if(!joystick){
+      // A resting thumb on the pad must not walk to the ground beneath it.
+      // Elsewhere retain the floating pad and ordinary point-to-walk taps.
+      const r=stick.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;
+      const pad=r.width>0&&Math.hypot(e.clientX-cx,e.clientY-cy)<=r.width/2;
+      joystick={id:e.pointerId,x:pad?cx:e.clientX,y:pad?cy:e.clientY,dx:0,dy:0,pad,target:canWalk?target:null,dragged:false};
+      if(pad&&Math.hypot(e.clientX-cx,e.clientY-cy)>15)moveStick(e);
+    }
   };
   worldCanvas.onpointermove=e=>{
     if(e.pointerId===melee&&manualAim){manualAim=[e.clientX,e.clientY];return}
+    moveStick(e);
+  };
+  function moveStick(e){
     const p=joystick;if(!p||e.pointerId!==p.id)return;
     const x=e.clientX-p.x,y=e.clientY-p.y,n=Math.hypot(x,y);
-    if(!p.dragged&&n<6)return;p.dragged=true;route=null;
+    if(n<6){
+      if(p.dragged){p.dx=p.dy=0;q('i',stick).style.transform='none'}
+      return;
+    }
+    p.dragged=true;route=null;
     const f=Math.max(32,n);p.dx=x/f;p.dy=y/f;
     stick.classList.add('moving');stick.style.left=p.x+'px';stick.style.top=p.y+'px';
     q('i',stick).style.transform='translate('+p.dx*27+'px,'+p.dy*27+'px)';
@@ -6633,8 +7116,8 @@ if(!mineLab)(async function launch(){
   worldCanvas.onpointerup=worldCanvas.onlostpointercapture=worldCanvas.onpointercancel=e=>{
     if(e.pointerId===melee){melee=null;manualAim=null}
     if(e.pointerId!==joystick?.id)return;
-    const p=joystick;joystick=null;stick.classList.remove('moving');stick.style.left=stick.style.top='';q('i',stick).style.transform='none';
-    if(e.type==='pointerup'&&!p.dragged){
+    const p=joystick;restStick();
+    if(e.type==='pointerup'&&!p.dragged&&!p.pad){
       if(p.target){purpose(p.target);return}
       const [x,y]=view.world(p.x,p.y),{a}=w.game;
       if((!w.run||a.turn)&&w.game.fits(x,y)&&!document.body.classList.contains('training'))plan(cell(x,y),'Переход');
@@ -6666,7 +7149,14 @@ if(!mineLab)(async function launch(){
     if(document.hidden){stop();if(!menu.open||w.run)w.save();if(w.run&&!paused())openMenu()}
   });
   addEventListener('pagehide',()=>w.save());
-  addEventListener('resize',()=>{view.resize(w.game.m);view.draw(w,route)});
+  addEventListener('resize',()=>{
+    // Turning a phone invalidates screen-space origins, but a separate hold
+    // on a vein or lift must finish even when the display rotates mid-action.
+    if(wide!==(innerWidth>innerHeight)){
+      wide=innerWidth>innerHeight;restStick();restAttack();
+    }
+    view.resize(w.game.m);view.draw(w,route);
+  });
   function makePaths(){
     const {m,a}=w.game;
     const offers=[];
@@ -6718,15 +7208,23 @@ if(!mineLab)(async function launch(){
     const arm='arm-'+v.equipped;
     paint(q('[data-go=arms] canvas'),bow?arm:'arm-steel');
     paint(q('#strike canvas'),arm);paint(q('#weaponHud canvas'),arm);
-    put('#strike span',bow?'Выстрел':'Удар');put('#burst span',a.cooldown>0?a.cooldown.toFixed(1)+' с':'Рывок');
+    const action=bow?'Выстрел':'Удар';
+    put('#strike span',action);put('#strike small',touchAim?(touchAim.manual?'Прицел':'Автоцель'):'Прицел');
+    strikeKey.setAttribute('aria-label',action);
+    put('#burst span',a.cooldown>0?a.cooldown.toFixed(1)+' с':'Рывок');
     q('#burst').classList.toggle('cooling',a.cooldown>0);
     put('#weaponHud b',w.stats.name+' +'+w.stats.upgradeLevel);
-    put('#weaponHud small','Урон '+(bow?w.stats.hit:w.stats.damage)+' · '+w.stats.attackRate+' ат/с');
+    const gear=w.stats;
+    const mode=gear.weaponId==='spire'?'Выпад ×'+(1+gear.pierce):gear.weaponId==='sting'?'Вблизи '+gear.bonusHit:
+      gear.weaponId==='echo'?'Эхо +'+gear.bonusHit:gear.attackRate+' ат/с';
+    put('#weaponHud small','Урон '+(bow?gear.hit:gear.damage)+' · '+mode);
     const close=w.game.atLift(),n=w.nodes.some(p=>p.left);
-    let name='Двор артели',hint='Глубина 0 · вход в шахту ↑';
+    let name='Двор артели',hint=coarse.matches?'Тяните стик или нажмите «В шахту»':'Глубина 0 · вход в шахту ↑';
     if(run){
       name=major?(major.kind==='boss'?'Сторож забоя':'Сломанный страж'):foe?.kind==='bell'?'Рудный звонарь':m.label;
-      if(foe)hint='Врагов: '+alive.length+'  '+pointer(a,foe)+'  ·  '+(major?major.hp+' / '+major.t.hp:'Удерживайте удар');
+      const tutorial=touchAim?.manual?'Ведите прицел':touchAim?'Тяните для прицела':'Зажмите «'+action+'»';
+      if(foe)hint='Врагов: '+alive.length+'  '+pointer(a,foe)+'  ·  '+(major?major.hp+' / '+major.t.hp:coarse.matches?tutorial:'Удерживайте удар');
+      else if(m.id==='lift'&&coarse.matches)hint='Нажмите «Дальше» или идите вправо';
       else if(m.id==='fork')hint=(m.doors[0].next==='drift'?'↑ короткий путь  ·  ↓ элита':'↑ элита  ·  ↓ короткий путь');
       else if(m.signal)hint=close?(matchMedia('(pointer:coarse)').matches?'Удерживайте кнопку подъёма':'Удерживайте E две секунды'):'Подъёмник ↑  или  глубже →';
       else if(a.phase<5)hint='Решётка поднимается';
@@ -6735,9 +7233,13 @@ if(!mineLab)(async function launch(){
       else hint=m.id==='ring'?'Победа · заберите ядро':'Проход открыт →';
     }else if(active){name=active.name;hint=matchMedia('(pointer:coarse)').matches?'Коснитесь названия':'Нажмите E, чтобы открыть'}
     else if(route)hint='Путь: '+route.label;
+    if(training&&!route&&coarse.matches)hint='Зажмите «'+action+'» или тяните для прицела';
     if(training&&!route&&w.practice&&a.clock-w.practice.at<3){
       name=w.stats.name+' +'+w.stats.upgradeLevel;
-      hint='Урон по манекену: '+w.practice.damage;
+      const shot=w.fight.lastAttack;
+      const normal=shot&&shot.worldTime===w.practice.at&&shot.weapon===w.practice.weapon;
+      hint=normal&&shot.damage.length>1?(shot.effect==='echo'?'Эхо: ':shot.effect==='spire'?'Выпад: ':'Попадания: ')+shot.damage.join(' + '):
+        normal&&shot.effect==='sting'?'Ближний выстрел: '+w.practice.damage:'Урон по манекену: '+w.practice.damage;
     }
     const threat=w.fight.threat;
     const alert=threat?.type||'';
@@ -6777,7 +7279,8 @@ if(!mineLab)(async function launch(){
     const [x,y]=route?navigate():[dx,dy];if(paused())return;
     const scene=w.game,{a}=scene,start=a.travel,attack=held.has('Space')||melee!==null;
     const [mx,my]=manualAim?view.world(...manualAim):[];
-    const ax=manualAim?mx-a.x:undefined,ay=manualAim?my-a.y:undefined;
+    const ax=manualAim?mx-a.x:touchAim?.manual?touchAim.dx:undefined;
+    const ay=manualAim?my-a.y:touchAim?.manual?touchAim.dy:undefined;
     const hold=!route?.deposit&&(held.has('KeyE')||interact!==null);
     if(hold&&w.run&&!quarry&&!w.game.atLift())quarry=w.nearest();
     w.tick(x,y,1/60,{held:hold,deposit:quarry,attack,ax,ay});
